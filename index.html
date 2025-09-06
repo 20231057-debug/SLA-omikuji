@@ -1,52 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>観光おみくじ</title>
+  <meta charset="UTF-8">
+  <title>おみくじ</title>
   <style>
-    body { font-family: sans-serif; display:flex; min-height:100vh; align-items:center; justify-content:center; background:#fafafa; }
-    .card { background:white; border:1px solid #ddd; border-radius:12px; padding:24px; text-align:center; max-width:400px; }
-    .title { font-size:1.2rem; margin-bottom:12px; }
-    .result { font-size:2rem; margin:12px 0; }
-    .detail { margin-top:4px; white-space:pre-line; }
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+      transition: background 0.5s ease; /* 色が切り替わるときに滑らかに */
+    }
+    #result {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #fff; /* 背景によって見やすいように白文字 */
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #message {
+      font-size: 1.5rem;
+      color: #fff;
+      text-align: center;
+      max-width: 90%;
+      line-height: 1.6;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="title" id="title">おみくじ結果</div>
-    <div id="result" class="result"></div>
-    <div id="detail" class="detail"></div>
-  </div>
+  <div id="result"></div>
+  <div id="message"></div>
 
   <script>
-    const STORAGE_KEY = "omikuji_result_v1";
-
+    // おみくじの結果候補
     const fortunes = [
-      { label: "大吉", detail: "最高の一日！思い切って行動すると吉。" },
-      { label: "中吉", detail: "良い流れ。感謝の気持ちを忘れずに。" },
-      { label: "小吉", detail: "小さな幸運。丁寧な行動で花が咲く。" },
-      { label: "吉",   detail: "安定運。基礎を大切にするとさらに良い。" },
-      { label: "末吉", detail: "焦らず準備。夜にツキあり。" },
-      { label: "凶",   detail: "無理は禁物。休養を心がけると好転。" },
-      { label: "大凶", detail: "慎重に行動。人との約束は確認を重ねて。" }
+      "🌸 スーパー大吉 🌸",
+      "🌟 ウルトラ大吉 🌟",
+      "✨ 超大吉 ✨",
+      "🎊 大吉 🎊"
     ];
 
-    function drawFortune() {
-      return fortunes[Math.floor(Math.random() * fortunes.length)];
-    }
+    // ランダムに1つ選ぶ
+    const result = fortunes[Math.floor(Math.random() * fortunes.length)];
 
-    // すでに引いたかどうか確認
-    let result = localStorage.getItem(STORAGE_KEY);
-    if (result) {
-      result = JSON.parse(result);
-    } else {
-      result = drawFortune();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
-    }
+    // ポジティブなメッセージ候補
+    const messages = [
+      "今日のあなたは最高にツイてます！思い切り楽しみましょう！",
+      "素敵な出会いが訪れるでしょう✨",
+      "あなたの笑顔が幸運を呼び込みます！",
+      "幸せへの近道は楽しむことです💡",
+      "健康運・金運・恋愛運、すべて好調です！",
+      "ここで素敵な思い出ができますよ✈️",
+      "ここへ来てくれてありがとう！グッドラック🌸",
+      "周りの人からの優しさに包まれる1日になるでしょう🤝"
+    ];
+    const message = messages[Math.floor(Math.random() * messages.length)];
 
-    document.getElementById("result").textContent = result.label;
-    document.getElementById("detail").textContent = result.detail;
+    // ページに結果とメッセージを表示
+    document.getElementById("result").textContent = result;
+    document.getElementById("message").textContent = message;
+
+    // 結果に応じて背景色を変更
+    switch(result) {
+      case "🌟 ウルトラ大吉 🌟":
+        document.body.style.background = "linear-gradient(to bottom right, #ffd700, #fffacd)"; // 金色
+        break;
+      case "🌸 スーパー大吉 🌸":
+      case "✨ 超大吉 ✨":
+        document.body.style.background = "linear-gradient(to bottom right, #ffeb3b, #ff9800)"; // 黄色〜オレンジ
+        break;
+      case "🎊 大吉 🎊":
+        document.body.style.background = "linear-gradient(to bottom right, #ff0000, #b22222)"; // 赤系
+        break;
+    }
   </script>
 </body>
 </html>
